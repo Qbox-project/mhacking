@@ -17,7 +17,7 @@ AddEventHandler('mhacking:seqstart', function(solutionlength, duration, callback
 		TriggerEvent('mhacking:show')
 		seqRemaingingTime = duration
 		for _, sollen in pairs(solutionlength) do
-			TriggerEvent('mhacking:start', sollen, seqRemaingingTime, mhackingSeqCallback)	
+			TriggerEvent('mhacking:start', sollen, seqRemaingingTime, mhackingSeqCallback)
 			while seqSwitch == nil do
 				Citizen.Wait(5)
 			end
@@ -35,7 +35,7 @@ AddEventHandler('mhacking:seqstart', function(solutionlength, duration, callback
 	elseif type(solutionlength) ~= 'table' and type(duration) == 'table' then
 		TriggerEvent('mhacking:show')
 		for _, dur in pairs(duration) do
-			TriggerEvent('mhacking:start', solutionlength, dur, mhackingSeqCallback)	
+			TriggerEvent('mhacking:start', solutionlength, dur, mhackingSeqCallback)
 			while seqSwitch == nil do
 				Citizen.Wait(5)
 			end
@@ -50,16 +50,15 @@ AddEventHandler('mhacking:seqstart', function(solutionlength, duration, callback
 		TriggerEvent('mhacking:hide')
 	
 	elseif type(solutionlength) == 'table' and type(duration) == 'table' then
-		local itrTbl = {}
 		local solTblLen = 0
 		local durTblLen = 0
 		for _ in ipairs(solutionlength) do solTblLen = solTblLen + 1 end
 		for _ in ipairs(duration) do durTblLen = durTblLen + 1 end
-		itrTbl = duration
-		if solTblLen > durTblLen then itrTbl = solutionlength end	
+		local itrTbl = duration
+		if solTblLen > durTblLen then itrTbl = solutionlength end
 		TriggerEvent('mhacking:show')
 		for idx in ipairs(itrTbl) do
-			TriggerEvent('mhacking:start', solutionlength[idx], duration[idx], mhackingSeqCallback)	
+			TriggerEvent('mhacking:start', solutionlength[idx], duration[idx], mhackingSeqCallback)
 			while seqSwitch == nil do
 				Citizen.Wait(5)
 			end

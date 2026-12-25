@@ -16,7 +16,7 @@ function show()
                     helpTimer = GetGameTimer()+helpCycle
                 end
                 if IsEntityDead(PlayerPedId()) then
-                    nuiMsg = {}
+                    local nuiMsg = {}
                     nuiMsg.fail = true
                     SendNUIMessage(nuiMsg)
                 end
@@ -34,14 +34,14 @@ function showHelpText(s)
 end
 
 AddEventHandler('mhacking:show', function()
-    nuiMsg = {}
+    local nuiMsg = {}
     nuiMsg.show = true
     SendNUIMessage(nuiMsg)
     SetNuiFocus(true, false)
 end)
 
 AddEventHandler('mhacking:hide', function()
-    nuiMsg = {}
+    local nuiMsg = {}
     nuiMsg.show = false
     SendNUIMessage(nuiMsg)
     SetNuiFocus(false, false)
@@ -50,7 +50,7 @@ end)
 
 AddEventHandler('mhacking:start', function(solutionlength, duration, callback)
     mhackingCallback = callback
-    nuiMsg = {}
+    local nuiMsg = {}
     nuiMsg.s = solutionlength
     nuiMsg.d = duration
     nuiMsg.start = true
@@ -60,7 +60,7 @@ AddEventHandler('mhacking:start', function(solutionlength, duration, callback)
 end)
 
 AddEventHandler('mhacking:setmessage', function(msg)
-    nuiMsg = {}
+    local nuiMsg = {}
     nuiMsg.displayMsg = msg
     SendNUIMessage(nuiMsg)
 end)
