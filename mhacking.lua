@@ -2,8 +2,11 @@ mhackingCallback = {}
 showHelp = false
 helpTimer = 0
 helpCycle = 4000
+local isHelpLoopRunning = false
 
 function show()
+    if isHelpLoopRunning then return end
+    isHelpLoopRunning = true
     CreateThread(function()
         while true do
             Wait(0)
@@ -21,6 +24,7 @@ function show()
                     SendNUIMessage(nuiMsg)
                 end
             else
+                isHelpLoopRunning = false
                 break
             end
         end
