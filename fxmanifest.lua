@@ -1,6 +1,6 @@
 fx_version 'cerulean'
 game 'gta5'
-version '0.2.1'
+version '0.2.2'
 
 ui_page 'hack.html'
 
